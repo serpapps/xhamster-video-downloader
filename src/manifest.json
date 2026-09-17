@@ -1,0 +1,118 @@
+{
+  "manifest_version": 3,
+  "name": "Downloader for XHamster",
+  "version": "4.0.4",
+  "description": "One-click video downloads from XHamster — fast, private, and full quality.",
+  "permissions": [
+    "downloads",
+    "activeTab",
+    "storage",
+    "notifications",
+    "contextMenus",
+    "tabs",
+    "scripting",
+    "offscreen",
+    "declarativeNetRequest"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_1",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "host_permissions": [
+    "https://api.github.com/*",
+    "https://auth.serp.co/*",
+    "https://xhamster.com/*",
+    "https://*.xhamster.com/*",
+    "https://xhamster.one/*",
+    "https://*.xhamster.one/*",
+    "https://xhamster.desi/*",
+    "https://*.xhamster.desi/*",
+    "https://xhms.pro/*",
+    "https://*.xhms.pro/*",
+    "https://xhamster2.com/*",
+    "https://xhamster11.com/*",
+    "https://xhamster20.com/*",
+    "https://xhamster26.com/*",
+    "https://xhamster20.desi/*",
+    "https://xhday.com/*",
+    "https://*.xhday.com/*",
+    "https://xhvid.com/*",
+    "https://*.xhvid.com/*",
+    "https://*.xhcdn.com/*",
+    "*://*.sacdnssedge.com/*"
+  ],
+  "background": {
+    "service_worker": "background-enhanced.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://xhamster.com/*",
+        "https://*.xhamster.com/*",
+        "https://xhamster.one/*",
+        "https://*.xhamster.one/*",
+        "https://xhamster.desi/*",
+        "https://*.xhamster.desi/*",
+        "https://xhms.pro/*",
+        "https://*.xhms.pro/*",
+        "https://xhamster2.com/*",
+        "https://xhamster11.com/*",
+        "https://xhamster20.com/*",
+        "https://xhamster26.com/*",
+        "https://xhamster20.desi/*",
+        "https://xhday.com/*",
+        "https://*.xhday.com/*",
+        "https://xhvid.com/*",
+        "https://*.xhvid.com/*"
+      ],
+      "js": [
+        "serp-bundles/content-1.bundle.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Downloader for XHamster",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "inject.js",
+        "styles/download-manager.css",
+        "styles/player-button.css"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    },
+    {
+      "resources": [
+        "offscreen.html",
+        "offscreen.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';",
+    "sandbox": "sandbox allow-scripts allow-forms allow-popups allow-modals; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; child-src 'self';"
+  }
+}

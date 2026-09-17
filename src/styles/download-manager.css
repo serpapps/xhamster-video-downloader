@@ -1,0 +1,11 @@
+/* Shared Download Manager styles (ported from Pornhub/Eporner) */
+.ph-quality-popover { background: var(--bg-dark); border: 1px solid var(--border-dark); border-radius: 8px; box-shadow: 0 8px 25px rgba(0,0,0,0.3); width: 180px; overflow: hidden; color: var(--text-primary); }
+.ph-popover-header { background: linear-gradient(135deg,var(--bg-darker),var(--bg-dark)); color: var(--text-primary); padding: 10px 12px; font-weight: 600; font-size: 13px; }
+.ph-popover-content { padding: 8px; }
+.ph-popover-loading, .ph-popover-error { font-size: 12px; color: var(--text-muted); }
+.ph-popover-error { color: var(--error); }
+.ph-popover-list { display: flex; flex-direction: column; gap: 6px; }
+.ph-popover-item { display: flex; justify-content: space-between; align-items: center; background: var(--bg-dark); border: 1px solid var(--border-dark); border-radius: 6px; padding: 8px 10px; cursor: pointer; font-size: 12px; color: var(--text-primary); }
+.ph-popover-item:hover { background: var(--bg-darker); }
+.ph-popover-q { font-weight: 600; }
+.ph-popover-type { font-size: 11px; color: var(--text-muted); }

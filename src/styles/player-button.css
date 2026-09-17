@@ -1,0 +1,21 @@
+.ph-download-button {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2147483000;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: var(--brand-accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.ph-download-button:hover { background: var(--brand-accent-hover); }
+.ph-dl-icon { font-size: 14px; line-height: 1; }
+.ph-dl-text { line-height: 1; }
